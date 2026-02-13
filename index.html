@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pour ma JIJI AKA JEANNETTEE 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      animation: pop 1s ease;
+      max-width: 90%;
+    }
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    h1 { color: #ff4d88; }
+    p { font-size: 18px; }
+    button {
+      font-size: 18px;
+      padding: 15px 30px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #yes { background: #ff4d88; color: white; }
+    #no { background: #ccc; position: absolute; }
+    .cute-img {
+      width: 150px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <img src="mignon.png" class="cute-img">
+  <h1>💖 Jeanne ma ptite jiji a moi veut tu etre ma  VALENTINE OUUUUU ? 💖</h1>
+  <p> aller viens donne le menton la joue le bizuuuuu 💕</p>
+  <button id="yes">oui 💘</button>
+  <button id="no">non </button>
+</div>
+
+<script>
+  const music = new Audio("love.mp3");
+  music.loop = true;
+
+  let musicStarted = false;
+
+  function startMusicOnce() {
+    if (!musicStarted) {
+      music.play();
+      musicStarted = true;
+    }
+  }
+
+  // La musique démarre au PREMIER clic (invisible)
+  document.addEventListener("click", startMusicOnce);
+
+  // Bouton NON qui fuit
+  const noBtn = document.getElementById("no");
+  noBtn.onmouseover = function () {
+    noBtn.innerText = "allez toz dit oui vite la ";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  };
+
+  // Bouton OUI
+  document.getElementById("yes").onclick = function () {
+    startMusicOnce(); // sécurité
+    document.body.innerHTML = `
+      <div class="card">
+        <img src="mignon.png" class="cute-img">
+        <h1>🥰WEEEEEE MUIIAHH TROP BELLE YAYYAYAYA 💖</h1>
+        <p>
+          keske jte mange bordeeel tu es la meilleurrrrrrrrr MEILLLLLEURRRRRRRRR 💕<br>
+        </p>
+      </div>
+    `;
+    startHearts();
+  };
+
+  // Pluie de cœurs
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.style.position = "fixed";
+      heart.style.top = "-50px";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = (Math.random() * 24 + 16) + "px";
+      heart.innerText = "💖";
+      document.body.appendChild(heart);
+
+      let y = 0;
+      const speed = Math.random() * 3 + 2;
+      const fall = setInterval(() => {
+        y += speed;
+        heart.style.top = y + "px";
+        if (y > window.innerHeight) {
+          heart.remove();
+          clearInterval(fall);
+        }
+      }, 20);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
